@@ -16,37 +16,38 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
 
-      // ✅ Tambahan PWA
       VitePWA({
         registerType: "autoUpdate",
+
         devOptions: {
-          enabled: true, // supaya bisa test di localhost
+          enabled: false, // ⛔ MATIKAN untuk production
         },
+
+        includeAssets: ["pwa-192x192.png", "pwa-512x512.png"],
+
         manifest: {
+          id: "/", // ✅ WAJIB
           name: "Finance Dashboard",
           short_name: "FinanceApp",
           description: "Aplikasi Keuangan Modern",
           theme_color: "#7c3aed",
           background_color: "#ffffff",
           display: "standalone",
-          orientation: "portrait",
           start_url: "/",
+          orientation: "portrait",
+
           icons: [
             {
               src: "/pwa-192x192.png",
               sizes: "192x192",
               type: "image/png",
+              purpose: "any",
             },
             {
               src: "/pwa-512x512.png",
               sizes: "512x512",
               type: "image/png",
-            },
-            {
-              src: "/pwa-512x512.png",
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "any maskable",
+              purpose: "any",
             },
           ],
         },
